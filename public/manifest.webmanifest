@@ -1,0 +1,9 @@
+{
+  "name": "Rotaract E-Club of Wonderland",
+  "short_name": "Wonderland",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAFA",
+  "theme_color": "#D91F5D",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
