@@ -1,6 +1,7 @@
 /**
  * NewsCard — blog/news preview card.
  */
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import type { NewsPost } from "@/types";
@@ -32,12 +33,12 @@ export function NewsCard({ post }: { post: NewsPost }) {
             {post.title}
           </h3>
           <p className="mt-2 text-sm text-muted">{post.excerpt}</p>
-          <a
-            href="#"
+          <Link
+            to={`/news/${post.slug}`}
             className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-crimson hover:text-crimson-700"
           >
             Read more <ArrowUpRight aria-hidden className="size-4" />
-          </a>
+          </Link>
         </div>
       </Card>
     </motion.article>

@@ -3,6 +3,7 @@
  * newsletter CTA.
  */
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
@@ -53,14 +54,16 @@ export default function News() {
       {featured && (
         <section className="section pb-0">
           <div className="container">
-            <motion.a
-              href="#"
+            <motion.div
               variants={fadeUp}
               initial="hidden"
               whileInView="visible"
               viewport={viewportOnce}
-              className="group grid overflow-hidden rounded-2xl border border-navy-100 bg-surface shadow-card transition-shadow hover:shadow-card-hover lg:grid-cols-2"
             >
+              <Link
+                to={`/news/${featured.slug}`}
+                className="group grid overflow-hidden rounded-2xl border border-navy-100 bg-surface shadow-card transition-shadow hover:shadow-card-hover lg:grid-cols-2"
+              >
               <div className="aspect-[8/5] overflow-hidden lg:aspect-auto">
                 <img
                   src={featured.image}
@@ -82,7 +85,8 @@ export default function News() {
                   Read the full story <ArrowUpRight aria-hidden className="size-4" />
                 </span>
               </div>
-            </motion.a>
+              </Link>
+            </motion.div>
           </div>
         </section>
       )}

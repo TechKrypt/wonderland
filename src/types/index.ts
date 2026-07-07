@@ -51,6 +51,8 @@ export interface NewsPost {
   category: string;
   date: string; // ISO date
   excerpt: string;
+  /** Full article text — paragraphs separated by blank lines. */
+  body?: string;
   image: string;
   featured?: boolean;
   readMinutes: number;

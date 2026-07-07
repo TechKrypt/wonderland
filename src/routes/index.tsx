@@ -14,6 +14,7 @@ const Membership = lazy(() => import("@/pages/Membership"));
 const Training = lazy(() => import("@/pages/Training"));
 const News = lazy(() => import("@/pages/News"));
 const Contact = lazy(() => import("@/pages/Contact"));
+const NewsArticle = lazy(() => import("@/pages/NewsArticle"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
 export const router = createBrowserRouter([
@@ -28,6 +29,7 @@ export const router = createBrowserRouter([
       { path: "membership", element: <Membership /> },
       { path: "training", element: <Training /> },
       { path: "news", element: <News /> },
+      { path: "news/:slug", element: <NewsArticle /> },
       { path: "contact", element: <Contact /> },
       { path: "*", element: <NotFound /> },
     ],

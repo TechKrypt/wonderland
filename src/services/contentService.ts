@@ -206,6 +206,7 @@ function mapNews(rows: Row[]): NewsPost[] {
       category: str(r["Category"]) || "Club News",
       date: isoDate(r["Date"]),
       excerpt: str(r["Excerpt"]),
+      body: str(r["Body"]) || undefined,
       image: driveImage(str(r["Image"])),
       featured: bool(r["Featured"]),
       readMinutes: num(r["ReadMinutes"]) || 3,
