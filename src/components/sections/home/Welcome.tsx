@@ -29,7 +29,7 @@ export function Welcome() {
         <SectionHeading
           eyebrow="Welcome"
           title="Service without borders"
-          subtitle="Placeholder intro — a short explanation of who we are and why we exist. Edit in src/components/sections/home/Welcome.tsx."
+          subtitle="Here at E-Club of Wonderland we make sure the raise ourselves while as we also help humanity"
         />
         <motion.div
           variants={staggerContainer}
