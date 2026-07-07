@@ -13,11 +13,7 @@ import { Gallery } from "@/components/shared/Gallery";
 import { FAQAccordion } from "@/components/shared/FAQAccordion";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { TIMELINE } from "@/data/timeline";
-import { LEADERSHIP } from "@/data/leadership";
-import { GALLERY_IMAGES } from "@/data/gallery";
-import { GENERAL_FAQS } from "@/data/faqs";
-import { SITE } from "@/constants/site";
+import { useContent } from "@/context/ContentContext";
 import { fadeUp, staggerContainer, viewportOnce } from "@/animations/variants";
 
 const PILLARS = [
@@ -39,6 +35,7 @@ const PILLARS = [
 ];
 
 export default function About() {
+  const { timeline, leadership, gallery, faqs, site } = useContent();
   useSEO("About", "Our story, mission, vision, values and the leaders behind the Rotaract E-Club of Wonderland.");
 
   return (
@@ -46,7 +43,7 @@ export default function About() {
       <PageHero
         eyebrow="About Us"
         title="Our story"
-        subtitle={`How a group of young people in ${SITE.district} reimagined what a service club could be.`}
+        subtitle={`How a group of young people in ${site.district} reimagined what a service club could be.`}
       />
 
       {/* Timeline */}
@@ -56,12 +53,12 @@ export default function About() {
             <SectionHeading
               align="left"
               eyebrow="Our Journey"
-              title={`Chartered ${SITE.charterYear} — and just getting started`}
+              title={`Chartered ${site.charterYear} — and just getting started`}
               subtitle="Placeholder history intro — replace with the club's founding story and how it grew."
               className="mb-0"
             />
           </div>
-          <Timeline items={TIMELINE} />
+          <Timeline items={timeline} />
         </div>
       </section>
 
@@ -106,7 +103,7 @@ export default function About() {
             viewport={viewportOnce}
             className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6"
           >
-            {LEADERSHIP.map((leader) => (
+            {leadership.map((leader) => (
               <motion.div key={leader.id} variants={fadeUp} className="text-center">
                 <img
                   src={leader.photo}
@@ -129,8 +126,8 @@ export default function About() {
             className="mx-auto mt-14 max-w-2xl rounded-2xl border border-navy-100 bg-surface p-8 text-center shadow-card"
           >
             <p className="eyebrow justify-center">Sponsored & Supported</p>
-            <p className="mt-3 text-lg font-heading font-semibold text-navy">{SITE.sponsorClub}</p>
-            <p className="mt-1 text-sm text-muted">Rotary International · {SITE.district}</p>
+            <p className="mt-3 text-lg font-heading font-semibold text-navy">{site.sponsorClub}</p>
+            <p className="mt-1 text-sm text-muted">Rotary International · {site.district}</p>
           </motion.div>
         </div>
       </section>
@@ -139,7 +136,7 @@ export default function About() {
       <section className="section bg-surface">
         <div className="container">
           <SectionHeading eyebrow="Moments" title="Life at Wonderland" />
-          <Gallery images={GALLERY_IMAGES} />
+          <Gallery images={gallery} />
         </div>
       </section>
 
@@ -147,7 +144,7 @@ export default function About() {
       <section className="section">
         <div className="container max-w-3xl">
           <SectionHeading eyebrow="FAQ" title="Frequently asked questions" />
-          <FAQAccordion faqs={GENERAL_FAQS} />
+          <FAQAccordion faqs={faqs.general} />
         </div>
       </section>
 

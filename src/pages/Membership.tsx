@@ -19,7 +19,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select } from "@/components/ui/select";
 import { BENEFITS } from "@/data/benefits";
 import { MEMBERSHIP_TYPES, APPLICATION_STEPS, REQUIREMENTS } from "@/data/membership";
-import { MEMBERSHIP_FAQS } from "@/data/faqs";
+import { useContent } from "@/context/ContentContext";
 import { membershipSchema, type MembershipFormValues } from "@/forms/schemas";
 import { submitForm } from "@/services/formService";
 import { FORM_ENDPOINTS } from "@/constants/site";
@@ -27,6 +27,7 @@ import { fadeUp, staggerContainer, viewportOnce } from "@/animations/variants";
 import { cn } from "@/utils/cn";
 
 export default function Membership() {
+  const { faqs } = useContent();
   useSEO("Membership", "Join the Rotaract E-Club of Wonderland — membership types, requirements and online application.");
 
   const [status, setStatus] = useState<{ ok: boolean; message: string } | null>(null);
@@ -162,7 +163,7 @@ export default function Membership() {
       <section className="section bg-surface">
         <div className="container max-w-3xl">
           <SectionHeading eyebrow="FAQ" title="Membership questions, answered" />
-          <FAQAccordion faqs={MEMBERSHIP_FAQS} />
+          <FAQAccordion faqs={faqs.membership} />
         </div>
       </section>
 

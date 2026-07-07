@@ -1,15 +1,18 @@
 /**
- * LatestNews — three most recent posts.
+ * LatestNews — three most recent posts from the News tab.
  */
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { NEWS_POSTS } from "@/data/news";
+import { useContent } from "@/context/ContentContext";
 import { NewsCard } from "@/components/shared/NewsCard";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { staggerContainer, viewportOnce } from "@/animations/variants";
 
 export function LatestNews() {
+  const { news } = useContent();
+  const latest = [...news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+
   return (
     <section className="section">
       <div className="container">
@@ -25,7 +28,7 @@ export function LatestNews() {
           viewport={viewportOnce}
           className="grid gap-6 md:grid-cols-3"
         >
-          {NEWS_POSTS.slice(0, 3).map((post) => (
+          {latest.map((post) => (
             <NewsCard key={post.id} post={post} />
           ))}
         </motion.div>

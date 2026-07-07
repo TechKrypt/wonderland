@@ -12,19 +12,25 @@ import { SearchBar } from "@/components/shared/SearchBar";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { NewsletterForm } from "@/components/shared/NewsletterForm";
 import { Badge } from "@/components/ui/badge";
-import { NEWS_POSTS, NEWS_CATEGORIES } from "@/data/news";
+import { useContent } from "@/context/ContentContext";
 import { formatDate } from "@/utils/format";
 import { staggerContainer, fadeUp, viewportOnce } from "@/animations/variants";
 import { cn } from "@/utils/cn";
 
 export default function News() {
+  const { news } = useContent();
   useSEO("News", "Project updates, member spotlights and announcements from the Rotaract E-Club of Wonderland.");
 
   const [category, setCategory] = useState("All");
   const [query, setQuery] = useState("");
 
-  const featured = NEWS_POSTS.find((p) => p.featured);
-  const rest = NEWS_POSTS.filter((p) => !p.featured);
+  const sorted = useMemo(
+    () => [...news].sort((a, b) => b.date.localeCompare(a.date)),
+    [news],
+  );
+  const featured = sorted.find((p) => p.featured);
+  const rest = sorted.filter((p) => !p.featured);
+  const categories = useMemo(() => [...new Set(news.map((p) => p.category))], [news]);
 
   const filtered = useMemo(() => {
     return rest.filter((p) => {
@@ -86,7 +92,7 @@ export default function News() {
         <div className="container">
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter news by category">
-              {["All", ...NEWS_CATEGORIES].map((cat) => (
+              {["All", ...categories].map((cat) => (
                 <button
                   key={cat}
                   type="button"

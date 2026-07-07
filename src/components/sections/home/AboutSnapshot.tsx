@@ -6,11 +6,13 @@ import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { fadeUp, staggerContainer, viewportOnce } from "@/animations/variants";
-import { placeholderImage, SITE } from "@/constants/site";
+import { placeholderImage } from "@/constants/site";
+import { useContent } from "@/context/ContentContext";
 
 const VALUES = ["Service", "Fellowship", "Integrity", "Diversity", "Leadership"];
 
 export function AboutSnapshot() {
+  const { site } = useContent();
   return (
     <section className="section bg-surface">
       <div className="container grid items-center gap-12 lg:grid-cols-2">
@@ -29,8 +31,8 @@ export function AboutSnapshot() {
             className="rounded-2xl shadow-card"
           />
           <div className="absolute -bottom-5 -right-3 rounded-2xl bg-navy px-6 py-4 text-white shadow-card-hover sm:-right-6">
-            <p className="font-stat text-2xl font-extrabold">Est. {SITE.charterYear}</p>
-            <p className="text-xs text-navy-300">Chartered · {SITE.district}</p>
+            <p className="font-stat text-2xl font-extrabold">Est. {site.charterYear}</p>
+            <p className="text-xs text-navy-300">Chartered · {site.district}</p>
           </div>
         </motion.div>
 
@@ -46,7 +48,7 @@ export function AboutSnapshot() {
             A club built for the way young people connect today
           </motion.h2>
           <motion.p variants={fadeUp} className="mt-4 leading-relaxed text-muted">
-            Placeholder history — chartered in {SITE.charterYear} under {SITE.district}, Wonderland
+            Placeholder history — chartered in {site.charterYear} under {site.district}, Wonderland
             was founded to prove that meaningful service doesn't require a meeting hall. Edit this
             paragraph with the club's real story.
           </motion.p>

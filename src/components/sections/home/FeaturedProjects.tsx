@@ -1,15 +1,17 @@
 /**
  * FeaturedProjects — first three projects + link to all.
+ * Content from the Projects tab of the content Sheet.
  */
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { PROJECTS } from "@/data/projects";
+import { useContent } from "@/context/ContentContext";
 import { ProjectCard } from "@/components/shared/ProjectCard";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { staggerContainer, viewportOnce } from "@/animations/variants";
 
 export function FeaturedProjects() {
+  const { projects } = useContent();
   return (
     <section className="section">
       <div className="container">
@@ -25,7 +27,7 @@ export function FeaturedProjects() {
           viewport={viewportOnce}
           className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
-          {PROJECTS.slice(0, 3).map((project) => (
+          {projects.slice(0, 3).map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
         </motion.div>

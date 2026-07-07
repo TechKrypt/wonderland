@@ -18,7 +18,7 @@ import { FinalCTA } from "@/components/sections/home/FinalCTA";
 export default function Home() {
   useSEO(
     "Home",
-    "A borderless community of young leaders delivering technology-driven service projects, leadership training and professional development.",
+    "A borderless community of young professionals serving humanity through service projects, leadership training and professional development.",
   );
 
   return (

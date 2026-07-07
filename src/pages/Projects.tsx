@@ -16,28 +16,34 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 import { PartnersMarquee } from "@/components/shared/PartnersMarquee";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { PROJECTS, PROJECT_CATEGORIES } from "@/data/projects";
-import { PARTNERS } from "@/data/partners";
+import { useContent } from "@/context/ContentContext";
 import { formatNumber } from "@/utils/format";
 import { staggerContainer, viewportOnce, fadeUp } from "@/animations/variants";
 import { cn } from "@/utils/cn";
 import type { Project } from "@/types";
 
 export default function Projects() {
+  const { projects, partners } = useContent();
   useSEO("Projects", "Explore the service projects of the Rotaract E-Club of Wonderland — health, education, environment and more.");
 
   const [category, setCategory] = useState<string>("All");
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Project | null>(null);
 
+  // Category pills derive from the live data — new Sheet categories appear automatically
+  const categories = useMemo(
+    () => [...new Set(projects.map((p) => p.category))],
+    [projects],
+  );
+
   const filtered = useMemo(() => {
-    return PROJECTS.filter((p) => {
+    return projects.filter((p) => {
       const matchCategory = category === "All" || p.category === category;
       const q = query.trim().toLowerCase();
       const matchQuery = !q || p.title.toLowerCase().includes(q) || p.excerpt.toLowerCase().includes(q);
       return matchCategory && matchQuery;
     });
-  }, [category, query]);
+  }, [projects, category, query]);
 
   return (
     <>
@@ -123,7 +129,7 @@ export default function Projects() {
                 {/* Filters + search */}
                 <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
                   <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
-                    {["All", ...PROJECT_CATEGORIES].map((cat) => (
+                    {["All", ...categories].map((cat) => (
                       <button
                         key={cat}
                         type="button"
@@ -178,7 +184,7 @@ export default function Projects() {
       <section className="section bg-surface">
         <div className="container">
           <SectionHeading eyebrow="Delivered With" title="Project partners" />
-          <PartnersMarquee partners={PARTNERS} />
+          <PartnersMarquee partners={partners} />
         </div>
       </section>
 

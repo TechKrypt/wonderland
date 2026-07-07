@@ -9,7 +9,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, PlayCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { fadeUp, staggerContainer } from "@/animations/variants";
-import { SITE } from "@/constants/site";
+import { useContent } from "@/context/ContentContext";
 
 const HERO_IMAGES = [
   "/images/DRRInstallation1.jpg",
@@ -20,6 +20,7 @@ const HERO_IMAGES = [
 const SLIDE_DURATION = 6000; // ms per image
 
 export function Hero() {
+  const { site } = useContent();
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -55,18 +56,18 @@ export function Hero() {
         className="container relative py-32"
       >
         <motion.p variants={fadeUp} className="eyebrow !text-gold">
-          {SITE.district} · Chartered {SITE.charterYear}
+          {site.district} · Chartered {site.charterYear}
         </motion.p>
 
         {/* Headline — edit freely */}
         <motion.h1 variants={fadeUp} className="mt-4 max-w-3xl text-display-xl text-white">
-          Young leaders. Borderless service. Real impact.
+          Young Professionals. Borderless service. Real impact.
         </motion.h1>
 
         {/* Subheading — edit freely */}
         <motion.p variants={fadeUp} className="mt-6 max-w-xl text-lg leading-relaxed text-navy-100">
-          The Rotaract E-Club of Wonderland brings ambitious young people together online to design
-          service projects that change communities on the ground.
+          A borderless community of young professionals serving humanity through service 
+          projects, leadership training and professional development.
         </motion.p>
 
         <motion.div variants={fadeUp} className="mt-10 flex flex-wrap gap-4">

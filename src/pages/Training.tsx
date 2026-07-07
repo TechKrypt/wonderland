@@ -11,7 +11,7 @@ import { YouTubeEmbed } from "@/components/shared/YouTubeEmbed";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { TRAINING_RESOURCES } from "@/data/training";
+import { useContent } from "@/context/ContentContext";
 import { fadeUp, staggerContainer, viewportOnce } from "@/animations/variants";
 import type { TrainingResource } from "@/types";
 
@@ -59,6 +59,7 @@ function ResourceCard({ resource }: { resource: TrainingResource }) {
 }
 
 export default function Training() {
+  const { training } = useContent();
   useSEO("Training Hub", "Orientation, Rotary basics, leadership masterclasses and downloadable resources for members.");
 
   return (
@@ -70,7 +71,7 @@ export default function Training() {
       />
 
       {CATEGORIES.map((category, idx) => {
-        const items = TRAINING_RESOURCES.filter((r) => r.category === category);
+        const items = training.filter((r) => r.category === category);
         return (
           <section key={category} className={idx % 2 === 1 ? "section bg-surface" : "section"}>
             <div className="container">

@@ -4,10 +4,12 @@
 import { Link } from "react-router-dom";
 import { Mail, MapPin, Phone, CalendarDays } from "lucide-react";
 import { NAV_LINKS, SITE, SOCIALS } from "@/constants/site";
+import { useContent } from "@/context/ContentContext";
 import { NewsletterForm } from "@/components/shared/NewsletterForm";
 import { Logo } from "./Logo";
 
 export function Footer() {
+  const { site } = useContent();
   const year = new Date().getFullYear();
 
   return (
@@ -23,7 +25,7 @@ export function Footer() {
             </span>
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed">
-            A borderless community of young leaders delivering technology-driven service. {SITE.district}.
+            A borderless community of young professionals serving humanity. {site.district}.
           </p>
           <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm">
             {SOCIALS.map((s) => (
@@ -61,19 +63,19 @@ export function Footer() {
           <ul className="mt-4 space-y-3 text-sm">
             <li className="flex gap-2.5">
               <CalendarDays aria-hidden className="mt-0.5 size-4 shrink-0 text-gold" />
-              {SITE.meeting.day}, {SITE.meeting.time} — {SITE.meeting.platform}
+              {site.meeting.day}, {site.meeting.time} — {site.meeting.platform}
             </li>
             <li className="flex gap-2.5">
               <Mail aria-hidden className="mt-0.5 size-4 shrink-0 text-gold" />
-              <a href={`mailto:${SITE.email}`} className="hover:text-white">{SITE.email}</a>
+              <a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a>
             </li>
             <li className="flex gap-2.5">
               <Phone aria-hidden className="mt-0.5 size-4 shrink-0 text-gold" />
-              <a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className="hover:text-white">{SITE.phone}</a>
+              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-white">{site.phone}</a>
             </li>
             <li className="flex gap-2.5">
               <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-gold" />
-              {SITE.address}
+              {site.address}
             </li>
           </ul>
         </div>

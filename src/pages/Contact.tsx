@@ -17,14 +17,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select } from "@/components/ui/select";
-import { CONTACT_FAQS } from "@/data/faqs";
+import { useContent } from "@/context/ContentContext";
 import { contactSchema, type ContactFormValues } from "@/forms/schemas";
 import { submitForm } from "@/services/formService";
-import { FORM_ENDPOINTS, SITE, SOCIALS } from "@/constants/site";
+import { FORM_ENDPOINTS, SOCIALS } from "@/constants/site";
 import { fadeUp, viewportOnce } from "@/animations/variants";
 import { cn } from "@/utils/cn";
 
 export default function Contact() {
+  const { faqs, site } = useContent();
   useSEO("Contact", "Reach the Rotaract E-Club of Wonderland — enquiries, partnerships and meeting information.");
 
   const [status, setStatus] = useState<{ ok: boolean; message: string } | null>(null);
@@ -105,22 +106,22 @@ export default function Contact() {
                 <li className="flex gap-3">
                   <CalendarDays aria-hidden className="mt-0.5 size-5 shrink-0 text-crimson" />
                   <span>
-                    <strong className="font-semibold text-navy">{SITE.meeting.day}</strong>
+                    <strong className="font-semibold text-navy">{site.meeting.day}</strong>
                     <br />
-                    {SITE.meeting.time} · {SITE.meeting.platform}
+                    {site.meeting.time} · {site.meeting.platform}
                   </span>
                 </li>
                 <li className="flex gap-3">
                   <Mail aria-hidden className="mt-0.5 size-5 shrink-0 text-crimson" />
-                  <a href={`mailto:${SITE.email}`} className="hover:text-crimson">{SITE.email}</a>
+                  <a href={`mailto:${site.email}`} className="hover:text-crimson">{site.email}</a>
                 </li>
                 <li className="flex gap-3">
                   <Phone aria-hidden className="mt-0.5 size-5 shrink-0 text-crimson" />
-                  <a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className="hover:text-crimson">{SITE.phone}</a>
+                  <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-crimson">{site.phone}</a>
                 </li>
                 <li className="flex gap-3">
                   <MapPin aria-hidden className="mt-0.5 size-5 shrink-0 text-crimson" />
-                  {SITE.address}
+                  {site.address}
                 </li>
               </ul>
             </Card>
@@ -163,7 +164,7 @@ export default function Contact() {
       <section className="section bg-surface">
         <div className="container max-w-3xl">
           <SectionHeading eyebrow="FAQ" title="Before you write" />
-          <FAQAccordion faqs={CONTACT_FAQS} />
+          <FAQAccordion faqs={faqs.contact} />
         </div>
       </section>
     </>
